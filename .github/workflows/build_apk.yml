@@ -9,7 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Set up Java JDK
         uses: actions/setup-java@v4
@@ -25,24 +26,6 @@ jobs:
 
       - name: Re-create Android Project Scaffolding
         run: flutter create . --platforms=android --project-name=kothai_dam_kom --org=com.appletreedigital.kotodam
-
-      - name: Fix Gradle 429 Rate Limit
-        run: |
-          mkdir -p ~/.gradle
-          cat << 'EOF' > ~/.gradle/init.gradle
-          allprojects {
-              buildscript {
-                  repositories {
-                      google()
-                      maven { url 'https://repo1.maven.org/maven2/' }
-                  }
-              }
-              repositories {
-                  google()
-                  maven { url 'https://repo1.maven.org/maven2/' }
-              }
-          }
-          EOF
 
       - name: Install Dependencies
         run: flutter pub get

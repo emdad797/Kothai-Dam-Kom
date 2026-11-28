@@ -24,7 +24,7 @@ jobs:
           channel: 'stable'
 
       - name: Re-create Android Project Scaffolding
-        run: flutter create . --platforms=android --org=com.appletreedigital.kotodam
+        run: flutter create . --platforms=android --project-name=kothai_dam_kom --org=com.appletreedigital.kotodam
 
       - name: Install Dependencies
         run: flutter pub get
